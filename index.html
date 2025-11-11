@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Pages Visit Counter</title>
+    
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding-top: 50px;
+        }
+        #counter-container {
+            margin-top: 30px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            display: inline-block;
+            border-radius: 8px;
+        }
+        #visitCountDisplay {
+            font-size: 3em;
+            color: #007bff; /* Blue color for emphasis */
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🚀 My Static GitHub Page</h1>
+    
+    <div id="counter-container">
+        <p>Total visits counted by CounterAPI:</p>
+        <span id="visitCountDisplay">Loading...</span>
+    </div>
+    
+    <script>
+        // --- Configuration ---
+        // 1. Define your unique counter name here. This name registers your counter on CounterAPI.
+        const COUNTER_NAME = 'https://github.com/SillyWaffle-4/GlobalCount'; 
+
+        // 2. Construct the full API endpoint URL for the 'up' (increment) action.
+        const API_ENDPOINT = `https://api.counterapi.dev/v2/counter/${COUNTER_NAME}/up`;
+
+        /**
+         * Fetches the CounterAPI endpoint to increment the count and displays the result.
+         */
+        async function fetchAndIncrementCount() {
+            const displayElement = document.getElementById('visitCountDisplay');
+            
+            // Set initial text while fetching
+            displayElement.textContent = '...'; 
+
+            try {
+                // The GET request increments the counter and returns the new value.
+                const response = await fetch(API_ENDPOINT);
+                
+                if (!response.ok) {
+                    throw new Error(`API call failed with status: ${response.status}`);
+                }
+
+                // Parse the JSON response
+                const data = await response.json();
+                
+                // Get the count value
+                const newCount = data.count;
+                
+                // Update the HTML element
+                displayElement.textContent = newCount.toLocaleString(); 
+
+            } catch (error) {
+                console.error("Error accessing the visit counter API:", error);
+                // Display an error message if the API fails
+                displayElement.textContent = 'Error';
+            }
+        }
+
+        // Execute the function immediately when the script runs (i.e., when the page loads)
+        fetchAndIncrementCount();
+    </script>
+    
+</body>
+</html>
